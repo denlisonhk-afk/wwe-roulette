@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-build="live-line-switch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WWE 角色輪盤挑戰</title>
+  <meta name="description" content="WWE 摔角角色輪盤遊戲。先剔分類，再撳開始，睇相後由三個角色名揀答案。支援局中切換分類。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky">
+    <header class="top">
+      <p class="eyebrow">WWE · 廣東話</p>
+      <h1>WWE 角色輪盤挑戰</h1>
+      <p class="lead">先剔你想玩嘅分類（可以同時剔多個），再撳開始。玩緊都可以隨時改剔分類，下一題即跟新池。輪盤轉完睇相，再由三個角色名入面揀答案。</p>
+    </header>
+    <section class="line-panel" aria-label="選擇分類">
+      <div class="line-panel-head">
+        <h2 class="line-title">剔分類</h2>
+        <div class="line-tools">
+          <button type="button" class="tool-btn" id="select-all">全選</button>
+          <button type="button" class="tool-btn" id="clear-all">清空</button>
+        </div>
+      </div>
+      <p class="line-hint" id="line-hint">最少剔一類，或者剔「全部角色」。</p>
+      <div class="line-grid" id="line-grid" role="group" aria-label="分類清單"></div>
+      <p class="pool-note" id="pool-note"></p>
+    </section>
+    <main>
+      <div class="stage-grid">
+        <section class="wheel-card" aria-label="輪盤">
+          <p class="ticker" id="ticker" aria-hidden="true">準備好未？</p>
+          <div class="wheel-scene">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel-box">
+              <div class="wheel" id="wheel"></div>
+              <div class="hub" id="hub" aria-hidden="true">WWE</div>
+            </div>
+          </div>
+        </section>
+        <section class="play-card" id="play" aria-live="polite">
+          <h2>準備好未？</h2>
+          <p class="prompt">剔好分類之後，撳下面個大掣，輪盤就會轉。</p>
+        </section>
+      </div>
+      <div class="actions">
+        <button type="button" class="go" id="go">開始</button>
+      </div>
+    </main>
+    <footer class="foot">
+      <a class="text-link" href="sources.html">圖片來源</a>
+      <p>唔使登入，亦都冇分數。圖片來自 Wikimedia Commons 自由授權相片。</p>
+    </footer>
+  </div>
+  <script src="js/characters.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
