@@ -333,6 +333,8 @@
       const img = document.createElement("img");
       img.className = "photo";
       img.src = station.image;
+      var focal = (station.focalY != null ? station.focalY : 16);
+      img.style.objectPosition = "center " + focal + "%";
       img.alt = revealed
         ? (station.name + (station.nameZh ? "（" + station.nameZh + "）" : ""))
         : "一張角色相片，答案未揭曉";

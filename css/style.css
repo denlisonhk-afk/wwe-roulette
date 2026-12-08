@@ -184,12 +184,19 @@ h1 {
 
 .photo, .fallback, .source-photo {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  max-height: min(62vh, 520px);
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: center 18%;
   border-radius: 20px;
   border: 3px solid var(--line);
   background: #efe8d6;
   margin: 8px 0 12px;
+}
+
+/* Full-body wrestling shots: bias crop toward face/upper body */
+.photo {
+  object-position: center 16%;
 }
 
 .fallback {
