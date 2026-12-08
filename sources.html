@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>圖片來源 · WWE 角色輪盤挑戰</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky">
+    <header class="top">
+      <p class="eyebrow">圖片來源</p>
+      <h1>呢個遊戲嘅相片</h1>
+      <p class="lead">每張相都來自 Wikimedia Commons（或其他自由授權來源），並記錄作者同特許。冇合格相片嘅角色唔會收錄。</p>
+      <p><a class="text-link" href="index.html">返回遊戲</a></p>
+    </header>
+    <main>
+      <div id="source-list" class="source-list"></div>
+    </main>
+    <footer class="foot">
+      <a class="text-link" href="index.html">返回遊戲</a>
+      <p>查閱日期：2026-12-08。WWE 同角色名係其商標持有人財產；本遊戲僅作粉絲認識／娛樂用途。</p>
+    </footer>
+  </div>
+  <script src="js/characters.js"></script>
+  <script>
+    const root = document.getElementById("source-list");
+    const stations = window.STATIONS || [];
+    if (!stations.length) {
+      root.textContent = "搵唔到角色資料。";
+    }
+    for (const station of stations) {
+      const card = document.createElement("article");
+      card.className = "source-card";
+      const title = document.createElement("h2");
+      title.textContent = station.name + (station.nameZh ? "（" + station.nameZh + "）" : "");
+      const meta = document.createElement("p");
+      meta.textContent = (station.lines || []).join(" · ");
+      card.append(title, meta);
+      if (station.image && station.credit) {
+        const img = document.createElement("img");
+        img.src = station.image;
+        img.alt = station.name;
+        img.className = "source-photo";
+        const credit = document.createElement("p");
+        credit.className = "credit";
+        const author = document.createElement("span");
+        author.textContent = "作者：" + station.credit.author + "。特許：";
+        credit.append(author);
+        if (station.credit.licenseUrl) {
+          const license = document.createElement("a");
+          license.href = station.credit.licenseUrl;
+          license.textContent = station.credit.license;
+          credit.append(license);
+        } else {
+          credit.append(document.createTextNode(station.credit.license || ""));
+        }
+        credit.append(document.createTextNode("。"));
+        if (station.credit.sourceUrl) {
+          const source = document.createElement("a");
+          source.href = station.credit.sourceUrl;
+          source.textContent = "來源頁";
+          credit.append(document.createTextNode(" "), source, document.createTextNode("。"));
+        }
+        card.append(img, credit);
+      } else {
+        const note = document.createElement("p");
+        note.textContent = "呢個角色用顏色卡。未找到可以放心用嘅相片，所以冇放圖片。";
+        card.append(note);
+      }
+      root.append(card);
+    }
+  </script>
+</body>
+</html>

@@ -1,2 +1,21 @@
-# wwe-roulette
-WWE character roulette game (Cantonese UI) — spin, see photo, pick from 3 names. Mid-game category switch.
+# WWE 角色輪盤挑戰
+
+手機瀏覽器可玩嘅 WWE 摔角角色輪盤遊戲（廣東話介面）。玩法同香港鐵路站輪盤一樣：剔分類 → 轉盤 → 睇相 → 三選一。
+
+## 分類
+- **全部角色**
+- **Raw**
+- **SmackDown**
+- **NXT**
+- **傳奇**
+- **女子組**
+
+局中可以改剔分類（輪盤轉緊嗰陣會暫時鎖住），下一題即用新池，唔使重載頁面。冇分數、冇隊制。
+
+## 圖片
+全部角色相來自 Wikimedia Commons 自由授權（CC / Public Domain / CC0）。詳見 `sources.html`。冇合格授權相片嘅角色唔會收錄。
+
+## 本機開啟
+用瀏覽器打開 `index.html` 即可。
+
+WWE 同角色名係其商標持有人財產；本遊戲僅作粉絲認識／娛樂用途。
